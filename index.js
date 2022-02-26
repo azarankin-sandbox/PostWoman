@@ -4,8 +4,7 @@
     /* set functions inside the class and import it take care of result area!  */ 
     /* add credit line */
     /* set post data type json */
-    /* */
-
+    /* fetch error to print POST/ PUT*/
 document.addEventListener('DOMContentLoaded',function(){
         const address = getElement('address'), methodSelect = getElement('method'), resultTxt = getElement('result'), sendWithSelect = getElement('sendWith'), messageTxt = getElement('message');
         messageTxt.value = Data.textAreaReset;
@@ -30,13 +29,13 @@ document.addEventListener('DOMContentLoaded',function(){
 }   );
 
 
-function formSubmit(data){  //  put inside the class take care of result area!
+function formSubmit({action, type, message}){  //  put inside the class take care of result area!
     return;
 }
 
-function fetchJavascript(data){ //  put inside the class take care of result area!
-    const {action, type, message} = data;   //this
+function fetchJavascript({action, type, message}){ //  put inside the class take care of result area!
     const resultId = 'result';
+
     fetch(action, {
         method: type,
         headers: {'Content-Type':'application/x-www-form-urlencoded'}, /*json from = values*/  /*'Accept': 'application/json, text/plain,', 'Content-Type': 'application/json'*/
@@ -44,7 +43,8 @@ function fetchJavascript(data){ //  put inside the class take care of result are
     })
     .then(response => response.json())
     .then(content => {  Send.setResult(resultId, content, '', ''); } )
-    .catch((error) => { Send.setResult(resultId, '', '', error); });
+    .catch((error) => { Send.setResult(resultId, '', '', error);
+}   );
 
 
 /*
@@ -65,27 +65,24 @@ function fetchJavascript(data){ //  put inside the class take care of result are
 
 }
 
-function ajaxJavascript(data){  //  put inside the class take care of result area!
+function ajaxJavascript({action, type, message}){  //  put inside the class take care of result area!
     return;
 }
 
-function ajaxJquery(data){  //  put inside the class take care of result area!
-    const {action, type, message} = data;   //this
+function ajaxJquery({action, type, message}){  //  put inside the class take care of result area!
     const resultId = 'result';
-       
     jQuery.ajax( action, {
             type: type, data: message, // $( form ).serializeArray(), /**/ //.push('{name:value}')
             success: function(data, status, error) {
                 if(status != 'success'){ Send.setResult(resultId, data, status, error); }
                 else if(data){ Send.setResult(resultId, data, '', '');  }
             }, error: function(data, status, error) { Send.setResult(resultId, data, status, error); },
-        }   );    }
+    }   );
+}
 
 function getElement(id){if(typeof id == 'string')  return document.getElementById(id);}
 function clickEvent(id, externalFunction ){ if(typeof id == 'string') return document.getElementById(id).addEventListener('click', (e)=>{ externalFunction(e) } ); }
 function changeEvent(element, externalFunction ){ if(typeof element == 'object') return element.addEventListener('change', (e)=>{ externalFunction(e) } ); }
-
-
 
 class Send{
     static jsonToUrl(message){return (new URLSearchParams(message)).toString();}
@@ -101,24 +98,21 @@ class Data extends Send{
      get action(){ return this.#action; }
     set type(type){ 
         this.#isMessageData = false; this.#isFileUpload = false; this.#example = '';
-        if(type == 'post'){ this.#isMessageData = true; this.#isFileUpload = true; this.#example = 'http://httpbin.org/post'; }
-        else if(type == 'get'){ this.#example = 'http://httpbin.org/get'; }
-        else if(type == 'put') { this.#isMessageData = true; }
-        else if(type == 'delete'){}
-        this.#type = type; 
+        const actions = [['post', ()=>{this.#isMessageData = true; this.#isFileUpload = true; this.#example = 'http://httpbin.org/post';}]
+                    , ['get', ()=>{this.#example = 'http://httpbin.org/get';}] , ['put', ()=>{this.#isMessageData = true;}]  , ['delete', ()=>{}]]
+        actions.find(x => x[0] == type)[1]();
+        this.#type = type;   
     } get type(){return this.#type;}
     set message(message){ try{ this.#message = JSON.parse(message); } catch{ alert('Cant turn the message to JSON !'); } }
      get message(){ return this.#message; }
     set sendWith(sendWith){
-        this.#sendWith = sendWith == 'ajaxJquery' ? ajaxJquery 
-            : sendWith == 'ajaxJavascript' ? ajaxJavascript 
-            : sendWith == 'fetchJavascript' ? fetchJavascript 
-            : sendWith == 'formSubmit' ? formSubmit 
-            : sendWith; } //external function
+            const sendFunctions = [['ajaxJquery', ajaxJquery ], ['ajaxJavascript', ajaxJavascript ], ['fetchJavascript', fetchJavascript], ['formSubmit', formSubmit ]];
+            this.#sendWith = sendFunctions.find(x => x[0] == sendWith)[1];
+        } 
     get isMessageData(){ return this.#isMessageData; }
     get isFileUpload(){ return this.#isFileUpload; }
     get example(){ return this.#example; }
     constructor(formId, type, action, sendWith) { super(); this.#form = formId; this.action = action; this.type = type; this.sendWith = sendWith; }
     send(){ this.#sendWith(this); }
     isContainsExampleAddress(){ return (this.action).includes("http://httpbin.org") ? true : false; }
-        }
+}
