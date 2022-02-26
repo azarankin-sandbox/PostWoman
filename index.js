@@ -3,9 +3,10 @@
     /* local storage */
     /* set functions inside the class and import it take care of result area!  */ 
     /* add credit line */
-    /* set post data type json*/
+    /* set post data type json */
+    /* */
 //$(document).ready(function(){
-document.addEventListener("DOMContentLoaded", function(event) { 
+documentReady(() => { 
         const address = getElement('address'), methodSelect = getElement('method'), resultTxt = getElement('result'), sendWithSelect = getElement('sendWith'), messageTxt = getElement('message');
         messageTxt.value = Data.textAreaReset;
         resultTxt.value = Data.textAreaReset;
@@ -26,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
             messageTxt.disabled = !data.isMessageData ? true : false;   // set Message area for methods post and put
             getElement('file').disabled = !data.isFileUpload ? true : false;    // file upload activate for post
             data.action = address.value;   }   //address to send
-                }   );
+}   );
 
 
 function formSubmit(data){  //  put inside the class take care of result area!
@@ -83,6 +84,9 @@ function ajaxJquery(data){  //  put inside the class take care of result area!
 function getElement(id){if(typeof id == 'string')  return document.getElementById(id);}
 function clickEvent(id, externalFunction ){ if(typeof id == 'string') return document.getElementById(id).addEventListener('click', (e)=>{ externalFunction(e) } ); }
 function changeEvent(element, externalFunction ){ if(typeof element == 'object') return element.addEventListener('change', (e)=>{ externalFunction(e) } ); }
+function documentReady(externalFunction){ if (document.readyState!='loading') externalFunction(); else if (document.addEventListener) document.addEventListener('DOMContentLoaded', externalFunction); }
+
+
 
 
 class Send{
