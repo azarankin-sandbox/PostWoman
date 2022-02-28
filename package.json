@@ -1,0 +1,20 @@
+{
+  "name": "postwoman",
+  "version": "1.0.0",
+  "description": "Visit Demo: <a href=\"https://post.arthur.tk\">Post Woman</a><br />\r <br />\r <img alt=\"Post Woman\" src=\"https://i.imgur.com/NIl4pGw.png\" />",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/w3arthur/POSTWoman-CRUDOperations-WebApplication.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/w3arthur/POSTWoman-CRUDOperations-WebApplication/issues"
+  },
+  "homepage": "https://github.com/w3arthur/POSTWoman-CRUDOperations-WebApplication#readme"
+}
