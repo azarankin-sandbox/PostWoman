@@ -83,9 +83,8 @@ async function fetchJavascript({action, type, message}){ //data //  put inside t
 
 }
 
-async function ajaxJavascript({action, type, message}){  //  put inside the class take care of result area!
-    alert('ajaxJavascript on develop');
-    return;
+async function ajaxXHR({action, type, message}){  //  put inside the class take care of result area!
+    alert('ajaxXHR on develop');
 }
 
 async function ajaxJquery({action, type, message}){ //data //  put inside the class take care of result area!
@@ -121,7 +120,7 @@ class Data{
     set type(type){ 
         this.#isMessageData = false; this.#isFileUpload = false; this.#example = '';
         const actions = [['post', ()=>{this.#isMessageData = true; this.#isFileUpload = true; this.#example = 'http://httpbin.org/post';}]
-                    , ['get', ()=>{this.#example = 'http://httpbin.org/get';}] , ['put', ()=>{this.#isMessageData = true;}]  , ['delete', ()=>{}]]
+                    , ['get', ()=>{this.#example = 'http://httpbin.org/get';}] , ['put', ()=>{this.#isMessageData = true; this.#isFileUpload = true; this.#example = 'http://httpbin.org/put';}]  , ['delete', ()=>{this.#example = 'http://httpbin.org/delete';}]]
         actions.find(x => x[0] == type)[1]();
         this.#type = type;   
     } get type(){return this.#type;}
@@ -130,7 +129,7 @@ class Data{
     set message(message){ try{ this.#message = JSON.parse(message); } catch{ alert('Cant turn the message to JSON !'); } }
      get message(){ return this.#message; }
     set sendWith(sendWith){
-            const sendFunctions = [['ajaxJquery', ajaxJquery ], ['ajaxJavascript', ajaxJavascript ], ['fetchJavascript', fetchJavascript], ['formSubmit', formSubmit ], ['axios', axiosFunction ]];
+            const sendFunctions = [['ajaxJquery', ajaxJquery ], ['ajaxJavascript', ajaxXHR ], ['fetchJavascript', fetchJavascript], ['formSubmit', formSubmit ], ['axios', axiosFunction ]];
             this.#sendWith = sendFunctions.find(x => x[0] == sendWith)[1];
         } 
     get isMessageData(){ return this.#isMessageData; }
