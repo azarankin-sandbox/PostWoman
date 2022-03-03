@@ -1,22 +1,29 @@
 <!DOCTYPE html><html lang="en"><head> <meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"> <!-- https to http get/post/put/delete //-->
+    <meta name="description" content="POST Woman, PostMan Basic Functions GET / POST / PUT / DELETE, applied with Fetch, Axios, JQuery-Ajax, Ajax(XHR), Regular Form." />
+    <meta name="author" content="Arthur">
+    <meta property="og:url" content="https://post.arthur.tk/" />
+    <meta property="og:image" content="./logoWhatsapp.png" />
     <title>Zionet - POST Woman</title>
-    <link href="index.css" rel="stylesheet" />
+    <link href="index.css?fggdfjf" rel="stylesheet" />
     <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script defer src="https://unpkg.com/axios/dist/axios.min.js"></script>
-    <script defer src="index.js?randomText&456456"></script>
+    <script defer src="./index.js?fggdfjf"></script>
+    <script defer src="./classes/send.js"></script>
+    <script defer src="./classes/data.js"></script>
+    <!-- Inside Localhost, please run it on "Live Server (port 5500)" With "Access-Control-Alow-Origin" - On //-->
 </head><body>
     <div class="pre_container">
         <div class="container">
-            <div class="row"><h1  class="col actions">Zionet - POST Woman</h1></div>
+            <div class="row"><h1 class="col actions title"><img alt="POST Woman" src="./logo.png" class="logo_image">Zionet - POST Woman</h1></div>
             <div class="row">
                 <div class="col-md-6">
-                    <h3 class="actions"><label for="address">Send</label></h3>
-                    <form action="http://httpbin.org/get" method="get" id="form_id">
+                        <h3 class="actions"><label for="address">Send</label></h3>
                         <input name="address" id="address" type="text" class="form-control" />
                         <input name="file" id="file" type="file" class="form-control" disabled />
                         <div class="actions">
-                            <label for="method">Method</label><select id="method" class="form-control">
+                            <label for="method">Method</label>
+                            <select id="method" class="form-control">
                                 <option value="get">GET</option>
                                 <option value="post">POST</option>
                                 <option value="put">PUT</option>
@@ -29,7 +36,8 @@
                         <label for="message" class="actions">Message</label><textarea name="message" id="message" class="form-control"></textarea>
                         <div class="actions">
                             <input id="emptyResult" type="button" value="empty" class="btn btn-outline-info btn-sm" />
-                            <label for="sendWith">Send With</label><select id="sendWith" class="form-control">
+                            <label for="sendWith">Send With</label>
+                            <select id="sendWith" class="form-control">
                                 <option value="fetchJavascript">Fetch</option><option value="ajaxJquery">Ajax ($JQuery)</option>
                                 <option value="ajaxJavascript">Ajax (XHR)</option>
                                 <option value="axios">Axios</option>
