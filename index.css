@@ -6,7 +6,7 @@ body{ background-image: url('background.jpg'); background-repeat: no-repeat; bac
 
 img.logo_image{ width: auto; height: 25px; margin-bottom: 8px; margin-right: 8px; }
 .title{ vertical-align: middle; }
-.actions{ padding-left: 20px;background-color: rgba(255, 255, 255, 0.226);border-radius: 4px; }
+.actions{ padding-left: 20px; background-color: rgba(255, 255, 255, 0.226); border-radius: 4px; }
 .actions > .btn{ background-color: rgba(255, 255, 255, 0.849); font-weight: bold; }
 .actions > .btn:hover{ color: rgba(4, 133, 255, 0.849); }
 h3.actions > label{ vertical-align: middle; }
@@ -22,3 +22,5 @@ textarea#result{ min-height:240px; }
 input#address, input#file, .actions{ font-weight: 600; width: 100%; margin-top: 4px; margin-bottom: 4px; }
 select#method, select#sendWith{ background-color:rgba(236, 243, 253, 0.925); display:inline-block; }
 select#method > option, select#sendWith > option, select#method, select#sendWith{ font-weight: 600; }
+
+footer.footer{margin-top: 5px;background-color: rgba(49, 129, 153, 0.315);border-radius: 4px; font-size: 111%; font-weight: 500; }
