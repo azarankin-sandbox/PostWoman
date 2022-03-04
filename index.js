@@ -1,26 +1,30 @@
     /* set await (async) every set */
     /* import/export  */ 
-    /* add credit line */
     /* local storage */
     /* request with cookies */
     /* request with file */
-    /* scroll down the window after sending */
+    /* try catch empty address send on cors protection*/
+    /* improve scroll*/
+    /* static class set as function */
 document.addEventListener('DOMContentLoaded', () => {
         const addressTxt = getElement('address'), methodSelect = getElement('method'), resultTxt = getElement('result'), sendWithSelect = getElement('sendWith'), messageTxt = getElement('message');
         messageTxt.value = Send.textAreaReset;
         resultTxt.value = Send.textAreaReset; 
-        const resultId = 'result'; // 'form_id' +?//
         upState();
         addressTxt.focus();
         changeEvent(methodSelect, () => { upState().isContainsExampleAddress(addressTxt); }); 
         changeEvent(sendWithSelect, () => upState() );
         clickEvent('example', () =>  upState().setExampleAddress(addressTxt) ); //insert example to address bar
-        clickEvent('submit', (e) =>  upState().send(e ,messageTxt.value) ); //set message area data for post and put methods
+        clickEvent('submit', (e) =>  {
+            upState().send(e ,messageTxt.value); 
+            //const y = getElement(resultTxt).getBoundingClientRect().top+ window.scrollY;
+            //window.scroll({top: y*0.5 , behavior: 'smooth' });
+        } ); //set message area data for post and put methods
         clickEvent('getAnd', () => { addressTxt.value += (addressTxt.value).includes("?") ? '&' : '?'; addressTxt.focus(); });    //add ? and then & & & for sending address, back the focus
         clickEvent('emptyMessage', () => resultTxt.value = Send.textAreaReset );    //empty message area
         clickEvent('emptyResult', () => messageTxt.value = Send.textAreaReset );    //empty result area
         function upState(){
-            return new Action(resultId).setDataSendWith(new Data(methodSelect.value, addressTxt.value) , sendWithSelect.value)
+            return new Action(resultTxt).setDataSendWith(new Data(methodSelect.value, addressTxt.value) , sendWithSelect.value)
                 .setMessageUploadFileAreas(messageTxt, 'file');// file upload activate for post
         }
 }   );
@@ -29,7 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function getElement(id){if(typeof id === 'string') return document.getElementById(id);if(typeof id === 'object') return id;}
 function clickEvent(id, externalFunction ){ if(typeof id == 'string') return getElement(id).addEventListener('click', (e)=>{ externalFunction(e) } ); }
 function changeEvent(element, externalFunction ){ return getElement(element).addEventListener('change', (e)=>{ externalFunction(e) } ); }
-
 class Action{
     #data; #formId; #resultId; #example; #sendWith; #isMessageData; #isFileUpload;
 
@@ -90,7 +93,7 @@ class Data{
 class Send{ //all static functions, and GRUD functions
     static jsonToUrl(message){return (new URLSearchParams(message)).toString();}
     static submitPrevent(e){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
-    static setResult(resultId, data, status, error){ const result = document.getElementById(resultId); try { result.value = status + data ? JSON.stringify(data, null, 2) : '' + error ; } catch (e) { result.value = status + data + error; } console.log('Result:', {"data": data, "status": status,"error": error}); }
+    static setResult(resultId, data, status, error){ const result = getElement(resultId); try { result.value = status + data ? JSON.stringify(data, null, 2) : '' + error ; } catch (e) { result.value = status + data + error; } console.log('Result:', {"data": data, "status": status,"error": error}); }
     static textAreaReset = '{\r\n "": "" \r\n}';
         //CRUD functions
     static formSubmit(resultId, {address, method, message}){ //data//
