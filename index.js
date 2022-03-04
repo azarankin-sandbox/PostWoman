@@ -1,44 +1,28 @@
     /* set await (async) every set */
-    /* set ready as javascript */
-    /* local storage */
-    /* set functions inside the class and import it take care of result area!  */ 
+    /* import/export  */ 
     /* add credit line */
-    /* set post data type json */
-    /* fetch error to print POST/ PUT*/
-    /* store data in local storage */
-    /*request with cookies */
+    /* local storage */
+    /* request with cookies */
     /* request with file */
-    /* Set a builder for settings instead upstate */
+    /* scroll down the window after sending */
 document.addEventListener('DOMContentLoaded', () => {
         const addressTxt = getElement('address'), methodSelect = getElement('method'), resultTxt = getElement('result'), sendWithSelect = getElement('sendWith'), messageTxt = getElement('message');
         messageTxt.value = Send.textAreaReset;
         resultTxt.value = Send.textAreaReset; 
-        const data = new Data();
-        const action = new Action();
-        action.resultId = 'result';// 'form_id'
+        const resultId = 'result'; // 'form_id' +?//
         upState();
         addressTxt.focus();
-        changeEvent(methodSelect, () => { upState(); if(action.isContainsExampleAddress()) addressTxt.value = action.example; }); // change for methods get : post between, http://httpbin.org/get : http://httpbin.org/post
-        changeEvent(sendWithSelect, () => { upState(); });
-        clickEvent('example', () => { addressTxt.value = action.example; }); //insert example to address bar
-        clickEvent('submit', (e) => {
-             Send.submitPrevent(e);
-              resultTxt.value = Send.textAreaReset;
-              upState();
-              data.message = action.isMessageData ? messageTxt.value : null;
-              action.send(); 
-            }); //set message area data for post and put methods
+        changeEvent(methodSelect, () => { upState().isContainsExampleAddress(addressTxt); }); 
+        changeEvent(sendWithSelect, () => upState() );
+        clickEvent('example', () =>  upState().setExampleAddress(addressTxt) ); //insert example to address bar
+        clickEvent('submit', (e) =>  upState().send(e ,messageTxt.value) ); //set message area data for post and put methods
         clickEvent('getAnd', () => { addressTxt.value += (addressTxt.value).includes("?") ? '&' : '?'; addressTxt.focus(); });    //add ? and then & & & for sending address, back the focus
-        clickEvent('emptyMessage', () => { resultTxt.value = Send.textAreaReset; });    //empty message area
-        clickEvent('emptyResult', () => { messageTxt.value = Send.textAreaReset; });    //empty result area
+        clickEvent('emptyMessage', () => resultTxt.value = Send.textAreaReset );    //empty message area
+        clickEvent('emptyResult', () => messageTxt.value = Send.textAreaReset );    //empty result area
         function upState(){
-            data.type = methodSelect.value; // selected, set method get, post, delete, put
-            data.action = addressTxt.value;
-            action.data = data;
-            action.sendWith = sendWithSelect.value;   //selected, set sending with fetch, ajax jquery, ajax javascript, form submit
-            messageTxt.disabled = !action.isMessageData ? true : false;   // set Message area for methods post and put
-            getElement('file').disabled = !action.isFileUpload ? true : false;    // file upload activate for post
-               }   //address to send
+            return new Action(resultId).setDataSendWith(new Data(methodSelect.value, addressTxt.value) , sendWithSelect.value)
+                .setMessageUploadFileAreas(messageTxt, 'file');// file upload activate for post
+        }
 }   );
 
 // event shortcut functions
@@ -48,8 +32,11 @@ function changeEvent(element, externalFunction ){ return getElement(element).add
 
 class Action{
     #data; #formId; #resultId; #example; #sendWith; #isMessageData; #isFileUpload;
-    set resultId(resultId){ this.#resultId = resultId; }
-    set data(data){if(typeof data === 'object') {
+
+    constructor(resultId) { this.#resultId = resultId }
+
+    setDataSendWith(data, sendWith){
+        if(typeof data !== 'object') {alert('data is not an object '); return;}
         this.#data = data;
         this.#isMessageData = false; this.#isFileUpload = false; this.#example = '';
         [   // set: #isMessageData, #isFileUpload, #example
@@ -57,91 +44,89 @@ class Action{
             , ['get', ()=>{this.#example = 'http://httpbin.org/get';}]
             , ['put', ()=>{this.#isMessageData = true; this.#isFileUpload = true; this.#example = 'http://httpbin.org/put';}]
             , ['delete', ()=>{this.#example = 'http://httpbin.org/delete';}]
-        ].find(x => x[0] == data.type)[1]();
-        } else alert('data is not an object ')}
-    set sendWith(sendWith){
-            this.#sendWith = [
+        ].find(x => x[0] == this.#data.method)[1]();
+        this.#sendWith = [
                 ['ajaxJquery', Send.ajaxJquery ]
                 , ['ajaxJavascript', Send.ajaxXHR ]
                 , ['fetchJavascript', Send.fetchJavascript]
                 , ['formSubmit', Send.formSubmit ]
                 , ['axios', Send.axiosFunction ]
             ].find(x => x[0] == sendWith)[1];
-        } 
-    get isMessageData(){ return this.#isMessageData; }
-    get isFileUpload(){ return this.#isFileUpload; }
-    get example(){ return this.#example; }
+        return this;
+    }
 
-    constructor() { /*super();*/ }
+    setMessageUploadFileAreas(messageTxt, fileArea){
+        getElement(messageTxt).disabled = !this.#isMessageData ? true : false;   // set Message area for methods post and put
+        getElement(fileArea).disabled = !this.#isFileUpload ? true : false; 
+        return this;
+    }
 
-    send(){ this.#sendWith(this.#resultId ,this.#data) }
+    setExampleAddress(addressTxt){ getElement(addressTxt).value = this.#example; }
 
-    isContainsExampleAddress(){ return (this.action).includes("http://httpbin.org") ? true : false; }
+    isContainsExampleAddress(addressTxt){   //Change Example Address if Contains
+            if(this.#data.address.includes("http://httpbin.org"))
+            getElement(addressTxt).value = this.#example;
+    }
+
+    send(e, message){ 
+        Send.submitPrevent(e);
+        this.#data.message = this.#isMessageData ? message : null;
+        getElement(this.#resultId).value = Send.textAreaReset;
+        this.#sendWith(this.#resultId ,this.#data) 
+    }
 }
-
 
 class Data{
-    #action; #type; #message = {};
-    set action(action){ this.#action = action.trim(); }
-    get action(){ return this.#action; }
-    set type(type){ this.#type = type; }
-    get type(){return this.#type;}
+    #address; #method; #message = {};
+    set address(address){ this.#address = address.trim(); }
+    get address(){ return this.#address; }
+    set method(method){ this.#method = method; }
+    get method(){return this.#method;}
     set message(message){ try{ this.#message = JSON.parse(message); } catch{ alert('Cant turn the message to JSON !'); } }
     get message(){ return this.#message; }
-    constructor() { /*super();*/ }
+    constructor(method, address) { this.method = method; this.address = address; }
 }
-
 
 class Send{ //all static functions, and GRUD functions
     static jsonToUrl(message){return (new URLSearchParams(message)).toString();}
-
     static submitPrevent(e){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
-
     static setResult(resultId, data, status, error){ const result = document.getElementById(resultId); try { result.value = status + data ? JSON.stringify(data, null, 2) : '' + error ; } catch (e) { result.value = status + data + error; } console.log('Result:', {"data": data, "status": status,"error": error}); }
-
     static textAreaReset = '{\r\n "": "" \r\n}';
-
-    static formSubmit(resultId, {action, type, message}){  //  put inside the class take care of result area!
+        //CRUD functions
+    static formSubmit(resultId, {address, method, message}){ //data//
         alert('formSubmit on develop');
-        return;
     }
-
-    //GRUD functions
-    static axiosFunction(resultId, {action, type, message}){  //  put inside the class take care of result area!
+    static ajaxXHR(resultId, {address, method, message}){ //data//
+        alert('ajaxXHR on develop');
+    }
+    static axiosFunction(resultId, {address, method, message}){ //data//
         axios({
-                method: type,
-                url: action,
+                method: method,
+                url: address,
                 data: Send.jsonToUrl(message)
             }).then(res => {Send.setResult(resultId, res, '', '');}).catch(error => {Send.setResult(resultId, '', '', error);});
     }
-
-    static fetchJavascript(resultId, {action, type, message}){ //data //  put inside the class take care of result area!
-    fetch(action, {
-            method: type,
+    static fetchJavascript(resultId, {address, method, message}){ //data//
+    fetch(
+            address, {
+            method: method,
             headers: { 'Accept': 'application/json, text/plain,', 'Content-Type':'application/x-www-form-urlencoded'}, //'Content-Type': 'application/json'
-            body: message ? Send.jsonToUrl(message) /**JSON.stringify(message)*/ : null,
+            body: message ? Send.jsonToUrl(message) : null, //JSON.stringify(message)//
         })
-        .then( response =>  {
-                if(response.status>=400) return;    //throw
-                return response.text();
-            }  )
+        .then( response =>  {  if(response.status>=400) return; /*throw*/ return response.text(); }  )
         .then(content => {let res; try{res = JSON.parse(content);} catch{res = content} Send.setResult(resultId, res, '', ''); } )
         .catch((error) => { Send.setResult(resultId, '', '', error);} );
     }
-
-    static ajaxXHR(resultId, {action, type, message}){  //  put inside the class take care of result area!
-        alert('ajaxXHR on develop');
-    }
-
-   static ajaxJquery(resultId, {action, type, message}){ //data //  put inside the class take care of result area!
-        if (!window.jQuery) return; //trow
-        jQuery.ajax( action, {
-                type: type, data: message, // $( form ).serializeArray(), /**/ //.push('{name:value}')
+   static ajaxJquery(resultId, {address, method, message}){ //data//
+        if (!window.jQuery) return; //trow//
+        jQuery.ajax( 
+                address, {
+                type: method,
+                data: message, // $( form ).serializeArray() //.push('{name:value}')//
                 success: (data, status, error) => {
                     if(status != 'success'){ Send.setResult(resultId, data, status, error); }
                     else if(data){ Send.setResult(resultId, data, '', '');  }
                 }, error: (data, status, error) => { Send.setResult(resultId, data, status, error); },
         }   );
     }
-
 }
