@@ -6,6 +6,7 @@
     /* try catch empty address send on cors protection*/
     /* improve scroll*/
     /* static class set as function */
+    /* make the logo smaller */
 document.addEventListener('DOMContentLoaded', () => {
         const addressTxt = getElement('address'), methodSelect = getElement('method'), resultTxt = getElement('result'), sendWithSelect = getElement('sendWith'), messageTxt = getElement('message');
         messageTxt.value = Send.textAreaReset;
