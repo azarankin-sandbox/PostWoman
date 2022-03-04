@@ -3,7 +3,9 @@
 body{ background-image: url('background.jpg'); background-repeat: no-repeat; background-size: 100% 100%; }
 .pre_container{ opacity: 1; min-height: 100vh; background-color: rgba(198, 219, 122, 0.726); }
 .container{ min-height: 100vh; opacity: 1; background-color: rgba(56, 215, 243, 0.651); }
-
+.subcontainer{
+    min-height: 90vh; 
+}
 img.logo_image{ width: auto; height: 25px; margin-bottom: 8px; margin-right: 8px; }
 .title{ vertical-align: middle; }
 .actions{ padding-left: 20px; background-color: rgba(255, 255, 255, 0.226); border-radius: 4px; }
