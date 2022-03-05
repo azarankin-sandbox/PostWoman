@@ -1,11 +1,10 @@
 import {getElement} from '../javascript/elements.js';
 export default class Action{ //all static functions, and GRUD functions
-    constructor(){}
     static jsonToUrl(message){return (new URLSearchParams(message)).toString();}
     static submitPrevent(e){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
     static setResult(resultId, data, status, error){ const result = getElement(resultId); try { result.value = status + data ? JSON.stringify(data, null, 2) : '' + error ; } catch (e) { result.value = status + data + error; } console.log('Result:', {"data": data, "status": status,"error": error}); }
     static textAreaReset = '{\r\n "": "" \r\n}';
-        //CRUD functions
+    //CRUD functions
     static ajaxXHR(resultId, {address, method, message}){ //data//
         alert('ajaxXHR on develop');
     }
@@ -39,5 +38,14 @@ export default class Action{ //all static functions, and GRUD functions
                 }, error: (data, status, error) => { Action.setResult(resultId, data, status, error); },
         }   );
     }
-    /*'formSubmit' set internal*/
+    static formSubmit(formId, {address, method}, e){ 
+        if(method !== 'get' && method !== 'post'){
+            Action.submitPrevent(e);
+            alert(`method (${method}) not allowed with (Form Submit)`);
+            return;
+        } 
+        getElement(formId).method = method;
+        getElement(formId).action = address;
+    }
+
 }
