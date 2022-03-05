@@ -11,4 +11,5 @@ document.addEventListener('DOMContentLoaded', () =>  onReady() );
     /* improve scroll*/
     /* create an iframe id = iframe for results */
     /* resize the background image */
+    /* load css externally */
 

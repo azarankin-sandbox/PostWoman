@@ -3,7 +3,7 @@
 body{ background-image: url('./images/POSTWoman-cornflex.jpg'); background-repeat: no-repeat; background-size: 100% 100%; }
 div.pre_container{ opacity: 1; min-height: 100vh; background-color: rgba(198, 219, 122, 0.726); }
 div.container{ min-height: 100vh; opacity: 1; background-color: rgba(56, 215, 243, 0.651); }
-div.sub_container{ min-height: 90vh; }
+main.sub_container{ min-height: 91vh; }
 
 img.logo_image, img.logo2_image{ width: auto; ; margin-right: 8px; }
 img.logo_image{height: 25px; margin-bottom: 8px}
@@ -27,5 +27,5 @@ select#method, select#sendWith{ background-color:rgba(236, 243, 253, 0.925); dis
 select#method > option, select#sendWith > option, select#method, select#sendWith{ font-weight: 600; }
 
 footer > div.footer{margin-top: 4px; padding-top: 8px !important; padding-bottom: 4px !important; font-weight: 500; }
-footer.pre_footer {padding-bottom: 8px;}
+footer.pre_footer {padding-bottom: 0px;}
 footer > div.footer > a{text-decoration: none;}
