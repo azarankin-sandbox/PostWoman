@@ -5,9 +5,6 @@ export default class Action{ //all static functions, and GRUD functions
     static setResult(resultId, data, status, error){ const result = getElement(resultId); try { result.value = status + data ? JSON.stringify(data, null, 2) : '' + error ; } catch (e) { result.value = status + data + error; } console.log('Result:', {"data": data, "status": status,"error": error}); }
     static textAreaReset = '{\r\n "": "" \r\n}';
     //CRUD functions
-    static ajaxXHR(resultId, {address, method, message}){ //data//
-        alert('ajaxXHR on develop');
-    }
     static axiosFunction(resultId, {address, method, message}){ //data//
         axios({
                 method: method,
@@ -38,14 +35,16 @@ export default class Action{ //all static functions, and GRUD functions
                 }, error: (data, status, error) => { Action.setResult(resultId, data, status, error); },
         }   );
     }
-    static formSubmit(formId, {address, method}, e){ 
+    static formSubmit(formId, {address, method}, e, iframeResultId){ 
         if(method !== 'get' && method !== 'post'){
             Action.submitPrevent(e);
+            getElement(iframeResultId).src = ''; //?not works
             alert(`method (${method}) not allowed with (Form Submit)`);
+            console.log(`Error, Cant display Form Submit Results inside the iframe for method (${method})`);
             return;
         } 
+        console.log('Displayed Form Submit Results inside the iframe');
         getElement(formId).method = method;
         getElement(formId).action = address;
     }
-
 }

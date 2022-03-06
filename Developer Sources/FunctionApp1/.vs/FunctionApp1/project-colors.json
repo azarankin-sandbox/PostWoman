@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "305476a8-34f5-4366-a25a-2468f0cbc675": {
+      "ProjectGuid": "305476a8-34f5-4366-a25a-2468f0cbc675",
+      "DisplayName": "FunctionApp1",
+      "ColorIndex": 0
+    }
+  },
+  "NextColorIndex": 1
+}
